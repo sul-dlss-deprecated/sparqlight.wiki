@@ -195,3 +195,22 @@ configure_blacklight do |config|
   # etc.
 end
 ```
+
+
+### Sort Fields
+
+```ruby
+# app/controllers/catalog_controller.rb
+configure_blacklight do |config|
+  # etc.
+
+  # "sort results by" select (pulldown)
+  # label in pulldown is followed by the name of the SPARQL variable to sort by and
+  # whether the sort is ascending or descending (it must be asc or desc
+  # except in the relevancy case).
+  config.add_sort_field '?lab asc', label: 'Label'
+  config.add_sort_field '?defn asc', label: 'Definition'
+
+  # etc.
+end
+```
