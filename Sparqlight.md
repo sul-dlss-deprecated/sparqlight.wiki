@@ -133,3 +133,33 @@ configure_blacklight do |config|
   # etc.
 end
 ```
+
+
+### Show Fields
+
+Sparqlite modifies the configuration for show fields:
+```ruby
+# app/controllers/catalog_controller.rb
+configure_blacklight do |config|
+  # etc.
+
+  # Sparql fields to be displayed in the show (single result) view
+  #   The ordering of the field names is the order of the display 
+  config.add_show_field 'skos:prefLabel', label: 'Label', variable: "?lab", filter_language: true
+  config.add_show_field 'skos:definition', label: 'Definition', variable: "?defn", filter_language: true
+  config.add_show_field 'num_label',
+    field: 'dcterms:isPartOf',
+    helper_method: 'render_numismatics',
+    label: 'Numismatics',
+    variable: "?num_lab",
+    patterns: [
+      "?id dcterms:isPartOf ?num",
+      "?num a nmo:FieldOfNumismatics",
+      "?num skos:prefLabel ?num_lab"
+    ],
+    filter_language: true
+
+  # etc.
+end
+```
+
