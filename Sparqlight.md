@@ -163,7 +163,15 @@ end
 
 ### Search Fields
 
-Sparqlite modifies the configuration for search fields:
+Sparqlite modifies the configuration for search fields.
+
+Sparqlite adds a `CONTAINS` filter on the specified variable.
+* `field name` is predicate or other distinguishing identifier
+* `variable` is one or more SPARQL variables associated with the fields to search
+* `patterns` (optional) are SPARQL triple patterns necessary to filter for matching triples.
+* `predicate` defaults to _field name_, but may be set separately if multiple fields use the same predicate (i.e., in different entities)
+* `patterns` (optional) are SPARQL triple patterns necessary filter results based on the search term. Defaults to `"FILTER(CONTAINS(%{variable}, '%{term}'))"`, there `%{lab_term}` is substituted in the. where multiple variables are CONCATenated
+
 ```ruby
 # app/controllers/catalog_controller.rb
 configure_blacklight do |config|
@@ -171,13 +179,6 @@ configure_blacklight do |config|
 
   # "fielded" search configuration. Used by pulldown among other places.
   # For supported keys in hash, see rdoc for Blacklight::SearchFields
-  #
-  # Adds a CONTAINS filter on the specified variable
-  # * `field name` is predicate or other distinguishing identifier
-  # * `variable` is one or more SPARQL variables associated with the fields to search
-  # * `patterns` (optional) are SPARQL triple patterns necessary to filter for matching triples.
-  # * `predicate` defaults to _field name_, but may be set separately if multiple fields use the same predicate (i.e., in different entities)
-  # * `patterns` (optional) are SPARQL triple patterns necessary filter results based on the search term. Defaults to `"FILTER(CONTAINS(%{variable}, '%{term}'))"`, there `%{lab_term}` is substituted in the. where multiple variables are CONCATenated
   config.add_search_field('all_fields') do |field|
     field.label = 'All Fields'
     field.default = true
@@ -194,4 +195,3 @@ configure_blacklight do |config|
   # etc.
 end
 ```
-
