@@ -65,23 +65,23 @@ end
 
 ### Facet Fields
 
-Sparqlite modifies the configuration for facet fields:
+
+
+Sparqlite modifies the configuration for facet fields.
+
+Facet fields, may be bound when querying
+* _field name_ is predicate or other distinguishing identifier
+* `label` used for human-readible form label
+* `variable` is the SPARQL variable associated with the field
+* `patterns` (optional) are SPARQL triple patterns necessary to navigate between `?id` and `variable`. Defaults to a pattern composed of `?id`, `predicate` and `variable`.
+* `predicate` defaults to _field name_, but may be set separately if multiple fields use the same predicate (i.e., in different entities)
+* `filter_language` set to true, if the configured language should be used as a filter for the variable result if it is a language-tagged literal.
+
 ```ruby
 # app/controllers/catalog_controller.rb
 configure_blacklight do |config|
   # etc.
 
-  # Facet fields, may be bound when querying
-  # * _field name_ is predicate or other distinguishing identifier
-  # * `label` used for human-readible form label
-  # * `variable` is the SPARQL variable associated with the field
-  # * `patterns` (optional) are SPARQL triple patterns necessary to navigate
-  #    between `?id` and `variable`. Defaults to a pattern composed of
-  #    `?id`, `predicate` and `variable`.
-  # * `predicate` defaults to _field name_, but may be set separately if
-  #    multiple fields use the same predicate (i.e., in different entities)
-  # * `filter_language` set to true, if the configured language should be
-  #    used as a filter for the variable result if it is a language-tagged literal.
   config.add_facet_field 'num_label',
     label: 'Numismatics',
     variable: "?num_lab",
