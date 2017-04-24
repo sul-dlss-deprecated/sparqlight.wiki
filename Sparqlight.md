@@ -65,8 +65,6 @@ end
 
 ### Facet Fields
 
-
-
 Sparqlite modifies the configuration for facet fields.
 
 Facet fields, may be bound when querying
@@ -98,24 +96,23 @@ end
 
 ### Index Fields
 
-Sparqlite modifies the configuration for index fields:
+Sparqlite modifies the configuration for index fields.
+
+Sparql fields to be displayed in the index (search results) view.  The ordering of the field names is the order of the display.
+
+* _field name_ is predicate or other distinguishing identifier
+* `variable` is the SPARQL variable associated with the field
+* `predicate` defaults to field name, but may be set separately if multiple fields use the same predicate (i.e., in different entities)
+* `patterns` (optional) are SPARQL triple patterns necessary to navigate between `?id` and `variable`. They default to using the _field name_ as the predicate relating `?id` and `variable`. These are also used in CONSTRUCT when generating RDF triples to frame.
+* `filter_language` set to true, if the configured language should be used as a filter for the variable result if it is a language-tagged literal.
+
 ```ruby
 # app/controllers/catalog_controller.rb
 configure_blacklight do |config|
   # etc.
 
-  # Sparql fields to be displayed in the index (search results) view
-  #   The ordering of the field names is the order of the display 
-  # * _field name_ is predicate or other distinguishing identifier
-  # * `variable` is the SPARQL variable associated with the field
-  # * `predicate` defaults to field name, but may be set separately if
-  #   multiple fields use the same predicate (i.e., in different entities)
-  # * `patterns` (optional) are SPARQL triple patterns necessary to navigate
-  #   between `?id` and `variable`. They default to using the _field name_ as the
-  #   predicate relating `?id` and `variable`. These are also used in CONSTRUCT
-  #   when generating RDF triples to frame.
-  # * `filter_language` set to true, if the configured language should be used
-  #   as a filter for the variable result if it is a language-tagged literal.
+  # Sparql fields to be displayed in the index (search results) view.
+  # The ordering of the field names is the order of the display.
   config.add_index_field 'skos:prefLabel', label: 'Label', variable: "?lab", filter_language: true
   config.add_index_field 'skos:definition', label: 'Definition', variable: "?defn", filter_language: true
   config.add_index_field 'num_label',
