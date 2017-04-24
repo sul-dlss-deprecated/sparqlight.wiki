@@ -1,5 +1,5 @@
 
-Sparqlight is a blacklight application to replace Solr documents with SPARQL results.
+Sparqlight is a [blacklight application](https://github.com/projectblacklight/blacklight/wiki); it replaces the Solr index documents with SPARQL results from graph queries.
 
 ## Configuration changes
 
