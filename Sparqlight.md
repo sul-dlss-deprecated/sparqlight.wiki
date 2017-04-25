@@ -4,7 +4,7 @@ Sparqlight is a [blacklight application](https://github.com/projectblacklight/bl
 ## Configuration changes
 
 Sparqlight changes the database configuration, replacing Solr with a SPARQL endpoint, e.g.
-```ruby
+```yaml
 # config/blacklight.yml
 
 development:
