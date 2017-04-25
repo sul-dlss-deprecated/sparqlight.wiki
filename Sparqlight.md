@@ -3,6 +3,8 @@ Sparqlight is a [blacklight application](https://github.com/projectblacklight/bl
 
 ## Configuration changes
 
+### Database
+
 Sparqlight changes the database configuration, replacing Solr with a SPARQL endpoint, e.g.
 ```yaml
 # config/blacklight.yml
@@ -20,6 +22,21 @@ production:
   adapter: Sparql
   url: <%= ENV['SPARQL_URL'] || "http://127.0.0.1/FIXME" %>
 ```
+
+### Routes
+
+Sparqlite replaces a `:solr_documents` with a `:sparql_documents` resource:
+
+```ruby
+  resources :sparql_documents, only: [:show], path: '/catalog', controller: 'catalog' do
+    concerns :exportable
+  end
+  #resources :solr_documents, only: [:show], path: '/catalog', controller: 'catalog' do
+  #  concerns :exportable
+  #end
+```
+
+### Catalog Controller
 
 Sparqlight changes the default blacklight configuration, including:
 
