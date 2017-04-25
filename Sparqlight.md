@@ -3,6 +3,24 @@ Sparqlight is a [blacklight application](https://github.com/projectblacklight/bl
 
 ## Configuration changes
 
+Sparqlight changes the database configuration, replacing Solr with a SPARQL endpoint, e.g.
+```ruby
+# config/blacklight.yml
+
+development:
+  adapter: Sparql
+  url: <%= ENV['SPARQL_URL'] %>
+  repository: "mongo"
+  collection: "nomisma_full"
+test: &test
+  adapter: Sparql
+  repository: "mongo"
+  collection: "nomisma"
+production:
+  adapter: Sparql
+  url: <%= ENV['SPARQL_URL'] || "http://127.0.0.1/FIXME" %>
+```
+
 Sparqlight changes the default blacklight configuration, including:
 
 ```ruby
